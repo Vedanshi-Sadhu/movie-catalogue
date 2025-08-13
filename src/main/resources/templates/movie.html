@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${movie.title} + ' - Movie Details'">Movie Details</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    
+</head>
+<body>
+    <header>
+    <div class="container">
+      <h1><a href="/">Movie Catalogue</a></h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/favorites">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+    <a href="/">&#8592; Back to list</a>
+    <h1 th:text="${movie.title}"></h1>
+
+    <img th:src="${movie.posterPath != ''} ? 'https://image.tmdb.org/t/p/w300' + ${movie.posterPath} : '/no-poster.png'" alt="Poster" />
+
+    <div class="details">
+        <p><strong>Release Date:</strong> <span th:text="${movie.releaseDate}"></span></p>
+        <p><strong>Rating:</strong> <span th:text="${movie.rating}"></span></p>
+        <p><strong>Description:</strong></p>
+        <p th:text="${movie.overview}"></p>
+
+        <form th:if="!${isFavorited}" th:action="@{/favorite/{id}(id=${movie.id})}" method="post">
+            <button type="submit">Add to Favorites</button>
+        </form>
+
+        <form th:if="${isFavorited}" th:action="@{/favorite/remove/{id}(id=${movie.id})}" method="post">
+            <button type="submit">Remove from Favorites</button>
+        </form>
+    </div>
+
+    <div class="clear"></div>
+    
+    
+  <footer>
+    <div class="container">
+      <p>© 2025 Movie Catalogue</p>
+    </div>
+  </footer>
+
+</body>
+</html>

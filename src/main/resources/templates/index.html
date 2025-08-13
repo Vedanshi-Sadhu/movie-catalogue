@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movie Catalogue</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">Movie Catalogue</a></h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/favorites">Favorites</a>
+      </nav>
+    </div>
+  </header>
+    <h1>Movie Catalogue</h1>
+     <form method="get" action="/" style="margin-bottom: 20px;">
+        <input type="text" name="q" placeholder="Search movies..." th:value="${searchQuery}" />
+        <button type="submit">Search</button>
+        <a th:if="${searchQuery != null and !#strings.isEmpty(searchQuery)}" href="/" style="margin-left: 15px; font-weight: 600; color: #91a7ff;">Clear Search</a>
+    </form>
+
+    <div>
+        <h2 th:if="${searchQuery == null or #strings.isEmpty(searchQuery)}">Trending Movies</h2>
+        <h2 th:if="${searchQuery != null and !#strings.isEmpty(searchQuery)}">
+            Search Results for "<span th:text="${searchQuery}"></span>"
+        </h2>
+    </div>
+
+    <div>
+        <div th:if="${movies.isEmpty()}">No movies found.</div>
+        <div th:each="movie : ${movies}" class="movie">
+            <a th:href="@{/movie/{id}(id=${movie.id})}">
+                <img th:src="${movie.posterPath != ''} ? 'https://image.tmdb.org/t/p/w200' + ${movie.posterPath} : '/no-poster.png'" alt="Poster" />
+                <h4 th:text="${movie.title}"></h4>
+            </a>
+            <form th:action="@{/favorite/{id}(id=${movie.id})}" method="post" class="fav-btn">
+                <button type="submit" 
+                    th:disabled="${#lists.contains(favorites, movie.id)}"> 
+                    <span th:text="${#lists.contains(favorites, movie.id)} ? 'Favorited' : 'Add Favorite'"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p><a href="/favorites">View Favorites</a></p>
+  <footer>
+    <div class="container">
+      <p>© 2025 Movie Catalogue</p>
+    </div>
+  </footer>
+
+</body>
+</html>

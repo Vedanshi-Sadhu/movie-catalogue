@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Favorites</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    
+</head>
+<body>
+    <header>
+    <div class="container">
+      <h1><a href="/">Movie Catalogue</a></h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/favorites">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+    <a href="/">&#8592; Back to Movie Catalogue</a>
+    <h1>Favorite Movies</h1>
+
+    <div th:if="${favorites.isEmpty()}">No favorite movies yet.</div>
+
+    <div>
+        <div th:each="movie : ${favorites}" class="movie">
+            <a th:href="@{/movie/{id}(id=${movie.id})}">
+                <img th:src="${movie.posterPath != null and movie.posterPath != ''} ? 'https://image.tmdb.org/t/p/w200' + ${movie.posterPath} : '/no-poster.png'" alt="Poster" />
+                <h4 th:text="${movie.title}"></h4>
+            </a>
+            <form th:action="@{/favorite/remove/{id}(id=${movie.id})}" method="post" class="fav-btn">
+                <button type="submit">Remove Favorite</button>
+            </form>
+        </div>
+    </div>
+    
+    
+  <footer>
+    <div class="container">
+      <p>© 2025 Movie Catalogue</p>
+    </div>
+  </footer>
+
+</body>
+</html>

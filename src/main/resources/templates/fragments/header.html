@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:fragment="head">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <title th:replace="~{::title}">Movie Catalogue</title>
+  </head>
+  <body>
+  <header>
+    <div class="container">
+      <h1><a href="/">Movie Catalogue</a></h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/favorites">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+ 
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Movie Catalogue </p>
+    </div>
+  </footer>
+</body>
+
+</html>

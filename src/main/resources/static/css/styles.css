@@ -1,0 +1,272 @@
+/* === Global === */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5; /* soft light gray */
+  color: #444444; /* dark gray text */
+  margin: 20px;
+}
+
+a {
+  color: #6b7a8f; /* muted blue-gray */
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #8b99ac; /* lighter gray-blue */
+  text-decoration: underline;
+}
+
+/* === Index Page Styles === */
+.movie {
+  display: inline-block;
+  margin: 15px;
+  width: 180px;
+  vertical-align: top;
+  background: #ffffff; /* clean white card */
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.movie:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.movie img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(107, 122, 143, 0.2);
+  margin-bottom: 10px;
+}
+
+.movie h4 {
+  color: #333333;
+  font-size: 1.1rem;
+  margin: 0 0 8px 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* === Search Form === */
+form[method="get"] {
+  margin-bottom: 20px;
+}
+form[method="get"] input[type="text"] {
+  width: 300px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #ccc;
+  background: #fafafa;
+  color: #555555;
+  font-size: 1rem;
+  box-shadow: inset 0 0 5px #ddd;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+form[method="get"] input[type="text"]:focus {
+  outline: none;
+  border-color: #8b99ac;
+  box-shadow: 0 0 8px #a2aebb;
+}
+form[method="get"] button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  margin-left: 8px;
+  background: #8b99ac; /* muted bluish gray */
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(139, 153, 172, 0.6);
+  transition: background 0.3s ease;
+}
+form[method="get"] button:hover {
+  background: #a2aebb; /* lighter gray-blue */
+}
+
+/* === Favorite Button on index === */
+.fav-btn {
+  margin-top: 5px;
+  text-align: center;
+}
+.fav-btn button {
+  width: 100%;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  background: #b0bacd; /* soft gray-blue */
+  color: #3a3a3a;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.fav-btn button:disabled,
+.fav-btn button[disabled] {
+  background: #d6d9df;
+  cursor: not-allowed;
+  color: #999999;
+}
+.fav-btn button:not(:disabled):hover {
+  background: #c7cee2;
+  color: #222222;
+}
+
+/* === Movie Details Page === */
+img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(139, 153, 172, 0.3);
+}
+
+.movie-details-container {
+  max-width: 920px;
+  margin: 0 auto;
+  color: #444444;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.details {
+  max-width: 600px;
+  margin-top: 10px;
+}
+
+.details p {
+  font-size: 1rem;
+  margin: 12px 0;
+  color: #555555;
+}
+
+strong {
+  color: #6b7a8f;
+}
+
+form button {
+  background: #8b99ac;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(139, 153, 172, 0.5);
+  transition: background 0.3s ease;
+}
+form button:hover {
+  background: #a2aebb;
+}
+
+/* === Clearfix === */
+.clear {
+  clear: both;
+}
+
+/* === Responsive tweaks === */
+@media (max-width: 720px) {
+  .movie {
+    width: 90vw;
+    margin: 15px auto;
+  }
+  img {
+    float: none !important;
+    display: block;
+    margin: 0 auto 15px;
+  }
+  .details {
+    max-width: 90vw;
+  }
+}
+
+/* === Favorites Page === */
+h1 {
+  margin-bottom: 25px;
+  text-align: center;
+  color: #6b7a8f;
+  text-shadow: none;
+}
+
+.movie:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(107, 122, 143, 0.3);
+}
+
+.fav-btn button {
+  background: #b0bacd;
+  color: #3a3a3a;
+}
+.fav-btn button:hover {
+  background: #c7cee2;
+  color: #222222;
+}
+/* Container for header and footer to align content */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Header styles */
+header {
+  background: #1f2f65; /* Slightly lighter blue */
+  padding: 20px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  margin-bottom: 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #c7d2fe;
+  text-shadow: 0 0 8px #7f9cffaa;
+  display: inline-block;
+}
+
+header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header nav {
+  float: right;
+  margin-top: 6px;
+}
+
+header nav a {
+  color: #91a7ff;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.3s ease;
+  font-size: 1rem;
+}
+
+header nav a:hover {
+  color: #d0dbff;
+  text-decoration: underline;
+}
+
+/* Clear floats after header */
+header::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Footer styles */
+footer {
+  background: #1f2f65;
+  color: #91a7ff;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  box-shadow: inset 0 1px 4px #00000080;
+  user-select: none;
+}
